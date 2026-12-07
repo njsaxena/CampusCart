@@ -2,12 +2,16 @@
 // Author: Michelle Lim
 
 import SearchBar from "@/components/SearchBar";
+import ListingGrid from "@/components/ListingGrid";
+import {searchListings} from "@/lib/listings";
+import {SearchPageContainer, SearchHeader, ResultsHeader, EmptyResults} from "@/components/SearchPage.styles";
 
 export default async function SearchPage ({
     searchParams}: {
         searchParams: Promise<{
             keyword?: string
             category?: string;
+            condition?: string;
             minPrice?: string;
             maxPrice?: string;
         }>
@@ -15,19 +19,41 @@ export default async function SearchPage ({
     const params = await searchParams;
     const keyword = params.keyword || "";
     const category = params.category || "";
+    const condition = params.condition || "";
     const minPrice = params.minPrice || "";
     const maxPrice = params.maxPrice || "";
 
+    //get matching listings from MongoDB
+    const listings = await searchListings(
+        keyword,
+        category,
+        condition,
+        minPrice,
+        maxPrice
+    );
+
     return (
-        <main>
-            <h1>Search Listings</h1>
-            <p>Find textbooks, dorm supplies, and other college necessities!</p>
+        <SearchPageContainer>
+            <SearchHeader>
+                <h1>Search Listings</h1>
+                <p>Find textbooks, dorm supplies, and other college necessities!</p>
+            </SearchHeader>
+
             <SearchBar />
-            <h2>Search Results</h2>
-            <p>Searching for: {keyword}</p>
-            <p>Category: {category}</p>
-            <p>Minimum Price: {minPrice}</p>
-            <p>Maximum Price: {maxPrice}</p>
-        </main>
+
+            <ResultsHeader>
+                <h2>Search Results</h2>
+                <p>Listings found: {listings.length}</p>
+            </ResultsHeader>
+
+            {/*match listings or empty search result*/}
+            {listings.length === 0 ? (
+                <EmptyResults>
+                    <h3>No matching listings found.</h3>
+                </EmptyResults>
+            ) : (
+                <ListingGrid listings={listings} />
+            )}
+        </SearchPageContainer>
     );
 }

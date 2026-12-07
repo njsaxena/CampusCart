@@ -5,10 +5,12 @@
 
 import {useState} from "react";
 import {useRouter} from "next/navigation";
+import {SearchContainer, FilterRow, FilterGroup, FilterLabel, SearchInput, CategorySelect, ButtonRow, SearchButton, ClearButton} from "@/components/SearchBar.styles";
 
 export default function SearchBar() {
     const [keyword, setKeyword] = useState("");
     const [category, setCategory] = useState("");
+    const [condition, setCondition] = useState("");
     const [minPrice, setMinPrice] = useState("");
     const [maxPrice, setMaxPrice] = useState("");
     const router = useRouter();
@@ -33,6 +35,9 @@ export default function SearchBar() {
         if (category !== "") {
             params.set("category", category);
         }
+        if (condition !== "") {
+            params.set("condition", condition);
+        }
         if (minPrice !== "") {
             params.set("minPrice", minPrice);
         }
@@ -46,6 +51,7 @@ export default function SearchBar() {
     function clearFilters() {
         setKeyword("");
         setCategory("");
+        setCondition("");
         setMinPrice("");
         setMaxPrice("");
 
@@ -53,54 +59,76 @@ export default function SearchBar() {
     }
 
     return (
-        <div>
-            <input type = "text"
-                   placeholder="Search listings..."
-                   value={keyword}
-                   onChange={(e) => setKeyword(e.target.value)}
-            />
-            <select value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-            >
-                <option value="">All Categories</option>
-                <option value="Supplies">Supplies</option>
-                <option value="Furniture">Furniture</option>
-            </select>
-            <label>Min Price ($)</label>
-            <input
-                id="minPrice"
-                type="number"
-                placeholder="Min Price"
-                min="0"
-                value={minPrice}
-                onChange={(e) => setMinPrice(e.target.value)}
-            />
-            <label>Max Price ($)</label>
-            <input
-                id="maxPrice"
-                type="number"
-                placeholder="Max Price"
-                min="0"
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(e.target.value)}
-            />
-            <button onClick={doSearch}
-                    style={{
-                        backgroundColor: "red",
-                        color: "white",
-                        padding: "10px 20px",
-                        borderRadius: "5px",
-                        marginRight: "10px"
-                    }}
-            >Search</button>
-            <button onClick={clearFilters}
-                    style={{
-                        border: "1px solid red",
-                        color: "black",
-                        padding: "10px 20px",
-                        borderRadius: "5px",
-                    }}
-            >Clear Filters</button>
-        </div>
+        <SearchContainer>
+            <FilterRow>
+                <FilterGroup>
+                    <FilterLabel>Keyword</FilterLabel>
+                    <SearchInput id = "keyword"
+                                 type = "text"
+                                 placeholder = "Search listings..."
+                                 value = {keyword}
+                                 onChange={(e) => setKeyword(e.target.value)}
+                    />
+                </FilterGroup>
+
+                <FilterGroup>
+                    <FilterLabel>Category</FilterLabel>
+                    <CategorySelect id = "category"
+                                    value = {category}
+                                    onChange={(e) => setCategory(e.target.value)}
+                    >
+                        <option value="">All</option>
+                        <option value="Textbooks">Textbooks</option>
+                        <option value="Cap & Gown">Cap & Gown</option>
+                        <option value="Dorm">Dorm</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Other">Other</option>
+                    </CategorySelect>
+                </FilterGroup>
+
+                <FilterGroup>
+                    <FilterLabel>Condition</FilterLabel>
+                    <CategorySelect id="condition"
+                                    value={condition}
+                                    onChange={(e) => setCondition(e.target.value)}
+                    >
+                        <option value="">All</option>
+                        <option value="New">New</option>
+                        <option value="Like New">Like New</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                    </CategorySelect>
+                </FilterGroup>
+
+                <FilterGroup>
+                    <FilterLabel>Min Price ($)</FilterLabel>
+                    <SearchInput id = "minPrice"
+                                 type = "number"
+                                 placeholder = "Min Price"
+                                 value = {minPrice}
+                                 onChange={(e) => setMinPrice(e.target.value)}
+                    />
+                </FilterGroup>
+
+                <FilterGroup>
+                    <FilterLabel>Max Price ($)</FilterLabel>
+                    <SearchInput id = "maxPrice"
+                                 type = "number"
+                                 placeholder = "Max Price"
+                                 value = {maxPrice}
+                                 onChange={(e) => setMaxPrice(e.target.value)}
+                    />
+                </FilterGroup>
+            </FilterRow>
+
+            <ButtonRow>
+                <SearchButton onClick={doSearch}>
+                    Search
+                </SearchButton>
+                <ClearButton onClick={clearFilters}>
+                    Clear Filters
+                </ClearButton>
+            </ButtonRow>
+        </SearchContainer>
     );
 }
