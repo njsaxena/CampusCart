@@ -58,6 +58,73 @@ export async function getActiveListings(): Promise<Listing[]> {
   return documents.map((document) => toListing(document as ListingDocument));
 }
 
+//Get active listings from MongoDB to meet user's search filters
+//Author: Michelle Lim
+export async function searchListings(
+    keyword: string,
+    category: string,
+    condition: string,
+    minPrice: string,
+    maxPrice: string
+): Promise<Listing[]> {
+  await connectDB();
+  const filter: Record<string, unknown> = {
+    status: "active"
+  };
+
+  //if user enters a keyword, search the title and description
+  if (keyword.trim() !== "") {
+    //treat special regex characters as regular text
+    const safeKeyword = keyword.trim().replace(
+        /[.*+?^${}()|[\]\\]/g, "\\$&"
+    );
+
+    //match title OR description (not case-sensitive)
+    filter.$or = [
+      { title: { $regex: safeKeyword, $options: "i" } },
+      { description: { $regex: safeKeyword, $options: "i" } }
+    ];
+  }
+
+  //add category to filter if selected
+  if (category !== "") {
+    filter.category = category;
+  }
+
+  //add condition to filter if selected
+  if (condition !== "") {
+    filter.condition = condition;
+  }
+
+  const priceFilter: Record<string, number> = {};
+
+  if (minPrice !== "" && Number.isFinite(Number(minPrice))
+      && Number(minPrice) >= 0) {
+    priceFilter.$gte = Number(minPrice);
+  }
+
+  if (maxPrice !== "" && Number.isFinite(Number(maxPrice))
+      && Number(maxPrice) >= 0) {
+    priceFilter.$lte = Number(maxPrice);
+  }
+
+  //add price conditions to main filter
+  if (Object.keys(priceFilter).length > 0) {
+    filter.price = priceFilter;
+  }
+
+  //get matches from listings and sort newest to oldest
+  const documents = await mongoose.connection
+      .collection("listings")
+      .find(filter)
+      .sort({ createdAt: -1 })
+      .toArray();
+
+  return documents.map((document) =>
+      toListing(document as ListingDocument)
+  );
+}
+
 export async function getListingById(id: string): Promise<Listing | null> {
   if (!mongoose.Types.ObjectId.isValid(id)) return null;
 
