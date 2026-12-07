@@ -92,6 +92,7 @@ export default async function ProfilePage() {
         }
 
         await connectDB();
+        // Match both IDs so a user can only delete their own listing.
         await mongoose.connection.collection("listings").deleteOne({
             _id: new mongoose.Types.ObjectId(listingId),
             sellerId: currentSession.user.id,

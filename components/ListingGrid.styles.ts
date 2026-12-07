@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Responsive grid and empty-state styles for Browse.
 import styled from "styled-components";
 
 export const Grid = styled.div`

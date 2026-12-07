@@ -1,4 +1,4 @@
-/** Lists active campus marketplace items. */
+/** Nikhil: Renders the active listings on the Browse page. */
 import type { Metadata } from "next";
 import ListingGrid from "@/components/ListingGrid";
 import BrowsePage, { BrowseHeader, BrowseMain } from "@/components/BrowsePage";
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
+  // Load listings on the server so the first render includes current items.
   const listings = await getActiveListings();
 
   return (

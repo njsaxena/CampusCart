@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Confirms and submits deletion for one profile listing.
 import type { FormEvent } from "react";
 import { DeleteButton, DeleteForm } from "@/components/ProfilePage.styles";
 
@@ -13,6 +14,7 @@ export default function DeleteListingControl({
     action: (formData: FormData) => Promise<void>;
 }) {
     function confirmDelete(event: FormEvent<HTMLFormElement>) {
+        // Keep the listing if the user cancels the confirmation dialog.
         if (!window.confirm(`Delete "${listingTitle}"?`)) {
             event.preventDefault();
         }

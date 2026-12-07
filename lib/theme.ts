@@ -1,3 +1,4 @@
+// Nikhil: Central design tokens shared by styled components.
 export const campusCartTheme = {
   colors: {
     canvas: "#f4f6f3",

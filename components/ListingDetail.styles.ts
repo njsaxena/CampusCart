@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Theme-based styles for the listing detail layout.
 import styled from "styled-components";
 
 export const DetailLayout = styled.main`

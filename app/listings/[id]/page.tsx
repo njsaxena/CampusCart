@@ -1,4 +1,4 @@
-/** Loads one public listing and renders its full product details. */
+/** Nikhil: Loads one public listing for the detail view. */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ListingDetail from "@/components/ListingDetail";
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 export default async function ListingPage({ params }: PageProps<"/listings/[id]">) {
   const { id } = await params;
+  // Invalid or missing IDs use Next.js's standard not-found page.
   const listing = await getListingById(id);
 
   if (!listing) notFound();

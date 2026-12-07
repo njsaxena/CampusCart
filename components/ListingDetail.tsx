@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Presents a listing and its seller contact information.
 import Image from "next/image";
 import Link from "next/link";
 import type { Listing } from "@/lib/listings";
@@ -15,6 +16,7 @@ function formatPrice(price: number) {
 }
 
 export default function ListingDetail({ listing }: { listing: Listing }) {
+  // Include the item title in the message opened by the contact link.
   const subject = encodeURIComponent(`CampusCart listing: ${listing.title}`);
 
   return (

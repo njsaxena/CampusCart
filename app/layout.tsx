@@ -19,6 +19,7 @@ export default function RootLayout({
   return (
       <html lang="en">
       <body>
+      {/* Collect component styles during server rendering. */}
       <StyledComponentsRegistry>
       <CampusCartThemeProvider>
       {/* wrap dynamic navbar in suspense for next.js 16 pre-rendering */}

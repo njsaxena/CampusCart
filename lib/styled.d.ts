@@ -1,3 +1,4 @@
+// Nikhil: Adds the CampusCart theme shape to styled-components types.
 import "styled-components";
 import type { CampusCartTheme } from "./theme";
 

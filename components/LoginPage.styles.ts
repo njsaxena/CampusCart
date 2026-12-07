@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Shared themed styles for the BU sign-in page.
 import styled from "styled-components";
 
 export const Page = styled.main`

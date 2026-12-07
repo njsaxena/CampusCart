@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Displays a listing summary and links it to the detail page.
 import Image from "next/image";
 import type { Listing } from "@/lib/listings";
 import { CardBody, CardLink, ImageFrame, MissingImage } from "@/components/ListingCard.styles";
@@ -20,6 +21,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
         {listing.imageUrl ? (
           <Image src={listing.imageUrl} alt={listing.title} fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw" unoptimized />
         ) : (
+          // Use a category placeholder when the seller did not add an image.
           <MissingImage aria-label={`No photo for ${listing.title}`}>
             <span>BU</span>
             <span>{listing.category}</span>

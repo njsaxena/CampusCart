@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Shared styled-components for Profile sections and listing actions.
 import Link from "next/link";
 import styled from "styled-components";
 

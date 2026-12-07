@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Theme-based layout styles for the Browse page.
 import styled from "styled-components";
 
 export const PageFrame = styled.main`

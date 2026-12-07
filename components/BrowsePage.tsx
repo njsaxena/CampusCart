@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Composes the Browse page from its styled layout elements.
 import { Header, Main, PageFrame } from "@/components/BrowsePage.styles";
 
 export default function BrowsePage({ children }: { children: React.ReactNode }) {

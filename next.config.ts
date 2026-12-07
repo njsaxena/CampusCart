@@ -1,3 +1,4 @@
+// Nikhil: Enable styled-components compilation in Next.js.
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

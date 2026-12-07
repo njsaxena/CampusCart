@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Shared styled-components for the responsive navigation bar.
 import Link from "next/link";
 import styled from "styled-components";
 

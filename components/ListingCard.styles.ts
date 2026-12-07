@@ -1,5 +1,6 @@
 "use client";
 
+// Nikhil: Theme-based styles for listing cards and their image fallback.
 import Link from "next/link";
 import styled from "styled-components";
 
