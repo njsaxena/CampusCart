@@ -1,3 +1,6 @@
+// Jayden Park
+// Styles sell page
+
 "use client";
 
 import styled from "styled-components";

@@ -65,7 +65,7 @@ export async function POST(request: Request) {
             imageUrl,
             status: "active",
             sellerId: seller.id,
-            sellerName: seller.name || "BU student",
+            sellerName: seller.name,
             sellerEmail: seller.email,
             createdAt: now,
             updatedAt: now,
