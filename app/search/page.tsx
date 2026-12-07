@@ -16,6 +16,7 @@ export default async function SearchPage ({
             maxPrice?: string;
         }>
     }) {
+    //get each filter's value or set to empty string
     const params = await searchParams;
     const keyword = params.keyword || "";
     const category = params.category || "";
@@ -46,7 +47,7 @@ export default async function SearchPage ({
                 <p>Listings found: {listings.length}</p>
             </ResultsHeader>
 
-            {/*match listings or empty search result*/}
+            {/*display match listings or empty search result message*/}
             {listings.length === 0 ? (
                 <EmptyResults>
                     <h3>No matching listings found.</h3>
