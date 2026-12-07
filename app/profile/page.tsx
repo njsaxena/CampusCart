@@ -5,6 +5,40 @@ import { User } from "@/models/User";
 import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
+import {
+    AvatarFallback,
+    ClassBadge,
+    Email,
+    EmptyCopy,
+    EmptyState,
+    FieldLabel,
+    FormField,
+    FormGrid,
+    HeaderSection,
+    ItemCategory,
+    ItemPrice,
+    ItemTitle,
+    ListingsHeader,
+    ListingsSection,
+    ListingTile,
+    MyListingsGrid,
+    Name,
+    NameRow,
+    PostLink,
+    PreferencesSection,
+    ProfileAvatar,
+    ProfileForm,
+    ProfileIdentity,
+    ProfileInfo,
+    ProfilePageShell,
+    SaveButton,
+    SectionDescription,
+    SectionTitle,
+    SelectField,
+    SignOutButton,
+    TextField,
+    VerifiedBadge,
+} from "@/components/ProfilePage.styles";
 
 export default async function ProfilePage() {
     // protect route by redirecting unauthenticated users
@@ -38,36 +72,35 @@ export default async function ProfilePage() {
     }
 
     return (
-        <main className="max-w-3xl mx-auto py-10 px-4 space-y-8">
+        <ProfilePageShell>
             {/* student info header and sign out */}
-            <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 border border-neutral-200 shadow-xs">
-                <div className="flex items-center gap-4">
+            <HeaderSection>
+                <ProfileIdentity>
                     {session.user.image ? (
-                        <img
+                        <ProfileAvatar
                             src={session.user.image}
                             alt={session.user.name || "Student"}
-                            className="w-16 h-16 rounded-full border border-neutral-200"
                         />
                     ) : (
-                        <div className="w-16 h-16 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold text-xl">
+                        <AvatarFallback>
                             {session.user.name?.[0] || "B"}
-                        </div>
+                        </AvatarFallback>
                     )}
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h1 className="text-2xl font-bold">{session.user.name}</h1>
+                    <ProfileInfo>
+                        <NameRow>
+                            <Name>{session.user.name}</Name>
                             {dbUser?.gradYear && (
-                                <span className="text-xs font-medium bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded-md">
+                                <ClassBadge>
                   Class of {dbUser.gradYear}
-                </span>
+                                </ClassBadge>
                             )}
-                        </div>
-                        <p className="text-sm text-neutral-500">{session.user.email}</p>
-                        <span className="inline-block mt-1.5 text-xs bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full font-medium">
+                        </NameRow>
+                        <Email>{session.user.email}</Email>
+                        <VerifiedBadge>
               Verified Account
-            </span>
-                    </div>
-                </div>
+                        </VerifiedBadge>
+                    </ProfileInfo>
+                </ProfileIdentity>
 
                 {/* end session and return to login */}
                 <form
@@ -76,122 +109,109 @@ export default async function ProfilePage() {
                         await signOut({ redirectTo: "/login" });
                     }}
                 >
-                    <button
-                        type="submit"
-                        className="px-4 py-2 text-sm font-medium text-neutral-700 border border-neutral-300 rounded-xl hover:bg-neutral-100 transition cursor-pointer"
-                    >
+                    <SignOutButton type="submit">
                         Sign Out
-                    </button>
+                    </SignOutButton>
                 </form>
-            </section>
+            </HeaderSection>
 
             {/* form to edit campus meetup spot and contact */}
-            <section className="bg-white p-6 border border-neutral-200 shadow-xs">
-                <h2 className="text-lg font-semibold mb-1">Campus Swap Preferences</h2>
-                <p className="text-sm text-neutral-500 mb-5">
+            <PreferencesSection>
+                <SectionTitle>Campus Swap Preferences</SectionTitle>
+                <SectionDescription>
                     Let buyers know where on campus you prefer to meet and how to message you.
-                </p>
+                </SectionDescription>
 
-                <form action={updateProfile} className="space-y-4">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-neutral-700 mb-1">
+                <ProfileForm action={updateProfile}>
+                    <FormGrid>
+                        <FormField>
+                            <FieldLabel htmlFor="gradYear">
                                 Graduation Year
-                            </label>
-                            <select
+                            </FieldLabel>
+                            <SelectField
+                                id="gradYear"
                                 name="gradYear"
                                 defaultValue={dbUser?.gradYear || "2027"}
-                                className="w-full p-2.5 border border-neutral-300 rounded-xl bg-white"
                             >
                                 <option value="2026">2026</option>
                                 <option value="2027">2027</option>
                                 <option value="2028">2028</option>
                                 <option value="2029">2029</option>
                                 <option value="Grad">Grad Student</option>
-                            </select>
-                        </div>
+                            </SelectField>
+                        </FormField>
 
-                        <div>
-                            <label className="block text-sm font-medium text-neutral-700 mb-1">
+                        <FormField>
+                            <FieldLabel htmlFor="meetupSpot">
                                 Preferred Campus Meetup Spot
-                            </label>
-                            <input
+                            </FieldLabel>
+                            <TextField
+                                id="meetupSpot"
                                 name="meetupSpot"
                                 defaultValue={dbUser?.meetupSpot || "Mugar Library"}
                                 placeholder="e.g., GSU, Warren Towers, West Campus"
-                                className="w-full p-2.5 border border-neutral-300 rounded-xl"
                             />
-                        </div>
-                    </div>
+                        </FormField>
+                    </FormGrid>
 
-                    <div>
-                        <label className="block text-sm font-medium text-neutral-700 mb-1">
+                    <FormField>
+                        <FieldLabel htmlFor="contactHandle">
                             Contact Handle (Instagram, Phone, or Discord)
-                        </label>
-                        <input
+                        </FieldLabel>
+                        <TextField
+                            id="contactHandle"
                             name="contactHandle"
                             defaultValue={dbUser?.contactHandle || ""}
                             placeholder="@bu_student or (617) 555-0199"
-                            className="w-full p-2.5 border border-neutral-300 rounded-xl"
                         />
-                    </div>
+                    </FormField>
 
-                    <button
-                        type="submit"
-                        className="px-5 py-2.5 bg-red-700 text-white text-sm font-medium rounded-xl hover:bg-red-800 transition cursor-pointer"
-                    >
+                    <SaveButton type="submit">
                         Save Profile
-                    </button>
-                </form>
-            </section>
+                    </SaveButton>
+                </ProfileForm>
+            </PreferencesSection>
 
             {/* display items currently listed by user */}
-            <section className="bg-white p-6 border border-neutral-200 shadow-xs">
-                <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-lg font-semibold">
+            <ListingsSection>
+                <ListingsHeader>
+                    <SectionTitle>
                         My Listed Items ({myListings.length})
-                    </h2>
-                    <Link
-                        href="/sell"
-                        className="text-sm font-medium text-red-700 hover:underline"
-                    >
+                    </SectionTitle>
+                    <PostLink href="/sell">
                         + Post New Item
-                    </Link>
-                </div>
+                    </PostLink>
+                </ListingsHeader>
 
                 {myListings.length === 0 ? (
-                    <div className="text-center py-8 border border-dashed border-neutral-200 rounded-xl">
-                        <p className="text-neutral-500 text-sm mb-3">
+                    <EmptyState>
+                        <EmptyCopy>
                             You haven&apos;t listed any textbooks, caps &amp; gowns, or furniture yet.
-                        </p>
+                        </EmptyCopy>
                         <Link
                             href="/sell"
-                            className="inline-block px-4 py-2 bg-neutral-900 text-white text-xs font-medium rounded-lg hover:bg-neutral-800"
                         >
                             List Your First Item
                         </Link>
-                    </div>
+                    </EmptyState>
                 ) : (
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    <MyListingsGrid>
                         {myListings.map((item: any) => (
-                            <div
-                                key={item._id.toString()}
-                                className="p-4 border border-neutral-200 rounded-xl flex justify-between items-start"
-                            >
+                            <ListingTile key={item._id.toString()}>
                                 <div>
-                  <span className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
+                  <ItemCategory>
                     {item.category || "Supplies"}
-                  </span>
-                                    <p className="font-semibold text-neutral-900">{item.title}</p>
-                                    <p className="text-sm font-medium text-red-700 mt-1">
+                  </ItemCategory>
+                                    <ItemTitle>{item.title}</ItemTitle>
+                                    <ItemPrice>
                                         ${item.price}
-                                    </p>
+                                    </ItemPrice>
                                 </div>
-                            </div>
+                            </ListingTile>
                         ))}
-                    </div>
+                    </MyListingsGrid>
                 )}
-            </section>
-        </main>
+            </ListingsSection>
+        </ProfilePageShell>
     );
 }
