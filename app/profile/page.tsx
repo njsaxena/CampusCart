@@ -5,6 +5,7 @@ import { User } from "@/models/User";
 import mongoose from "mongoose";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
+import DeleteListingControl from "@/components/DeleteListingControl";
 import {
     AvatarFallback,
     ClassBadge,
@@ -69,6 +70,26 @@ export default async function ProfilePage() {
             { upsert: true }
         );
         revalidatePath("/profile");
+    }
+
+    async function deleteListing(formData: FormData) {
+        "use server";
+
+        const currentSession = await auth();
+        const listingId = formData.get("listingId");
+
+        if (!currentSession?.user?.id || typeof listingId !== "string" || !mongoose.Types.ObjectId.isValid(listingId)) {
+            return;
+        }
+
+        await connectDB();
+        await mongoose.connection.collection("listings").deleteOne({
+            _id: new mongoose.Types.ObjectId(listingId),
+            sellerId: currentSession.user.id,
+        });
+
+        revalidatePath("/profile");
+        revalidatePath("/");
     }
 
     return (
@@ -207,6 +228,11 @@ export default async function ProfilePage() {
                                         ${item.price}
                                     </ItemPrice>
                                 </div>
+                                <DeleteListingControl
+                                    listingId={item._id.toString()}
+                                    listingTitle={item.title}
+                                    action={deleteListing}
+                                />
                             </ListingTile>
                         ))}
                     </MyListingsGrid>
