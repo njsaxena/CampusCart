@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { auth } from "@/auth";
-import { Avatar, Brand, Inner, Links, LoginLink, Nav, NavLink, ProfileLink } from "@/components/Navbar.styles";
+import { Avatar, Brand, BrandIcon, Inner, Links, LoginLink, Nav, NavLink, ProfileLink } from "@/components/Navbar.styles";
 
 export default async function Navbar() {
     // check current login state
@@ -10,7 +10,10 @@ export default async function Navbar() {
         <Nav>
             <Inner>
                 {/* logo */}
-                <Brand href="/">CampusCart</Brand>
+                <Brand href="/">
+                    <BrandIcon src="/favicon.ico" alt="" aria-hidden="true" />
+                    <span>Campus Cart</span>
+                </Brand>
 
                 {/* navigation links to pages */}
                 <Links>
