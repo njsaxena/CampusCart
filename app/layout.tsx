@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import { NavbarFallback } from "@/components/Navbar.styles";
+import StyledComponentsRegistry from "@/lib/registry";
+import CampusCartThemeProvider from "@/components/CampusCartThemeProvider";
 
 export const metadata: Metadata = {
   title: "CampusCart | BU Student Marketplace",
@@ -15,12 +18,16 @@ export default function RootLayout({
 }>) {
   return (
       <html lang="en">
-      <body className="bg-neutral-50 text-neutral-900 antialiased">
+      <body>
+      <StyledComponentsRegistry>
+      <CampusCartThemeProvider>
       {/* wrap dynamic navbar in suspense for next.js 16 pre-rendering */}
-      <Suspense fallback={<div className=" bg-white border-b border-neutral-200" />}>
+      <Suspense fallback={<NavbarFallback />}>
         <Navbar />
       </Suspense>
       {children}
+      </CampusCartThemeProvider>
+      </StyledComponentsRegistry>
       </body>
       </html>
   );
