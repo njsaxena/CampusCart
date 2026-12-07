@@ -20,8 +20,8 @@ export default async function HomePage() {
         <BrowseHeader>
           <div>
             <p className="eyebrow">BOSTON UNIVERSITY STUDENT MARKETPLACE</p>
-            <h1>Good finds, close to campus.</h1>
-            <p className="intro">Find your next semester essential, or pass yours along to another Terrier.</p>
+            <h1>Trade directly with BU students</h1>
+            <p className="intro">Find your next semester essentials, or pass yours along to another Terrier</p>
           </div>
         </BrowseHeader>
 
