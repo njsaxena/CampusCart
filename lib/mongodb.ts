@@ -21,13 +21,16 @@ clientPromise = global._mongoClientPromise;
 
 export default clientPromise;
 
+// Edited by: Michelle Lim
 // connect mongoose for profile and listing queries
 export async function connectDB() {
+    //continue using existing connection if connected
     if (mongoose.connection.readyState >= 1) return;
+    //wait for ongoing connection attempt to finish
     if (mongoose.connection.readyState === 2) {
         await mongoose.connection.asPromise();
         return;
     }
-
+    //new DB connection
     await mongoose.connect(uri);
 }

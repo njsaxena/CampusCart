@@ -15,6 +15,7 @@ export default function SearchBar() {
     const [maxPrice, setMaxPrice] = useState("");
     const router = useRouter();
 
+    //handle search button's click and apply selected filters
     function doSearch() {
         //check if prices are negative
         if (Number(minPrice) < 0 || Number(maxPrice) < 0) {
@@ -30,8 +31,11 @@ export default function SearchBar() {
             }
         }
 
+        //create URL search parameters & store filter values
         const params = new URLSearchParams();
         params.set("keyword", keyword);
+
+        //ONLY add filters if user provided values
         if (category !== "") {
             params.set("category", category);
         }
@@ -45,6 +49,7 @@ export default function SearchBar() {
             params.set("maxPrice", maxPrice);
         }
 
+        //go to search page with new URL parameters
         router.push("/search?" + params.toString());
     }
 
@@ -55,12 +60,14 @@ export default function SearchBar() {
         setMinPrice("");
         setMaxPrice("");
 
+        //remove added URL parameters
         router.push("/search");
     }
 
     return (
         <SearchContainer>
             <FilterRow>
+                {/*keyword state set to what user types*/}
                 <FilterGroup>
                     <FilterLabel>Keyword</FilterLabel>
                     <SearchInput id = "keyword"
@@ -71,6 +78,7 @@ export default function SearchBar() {
                     />
                 </FilterGroup>
 
+                {/*filter listings by item category*/}
                 <FilterGroup>
                     <FilterLabel>Category</FilterLabel>
                     <CategorySelect id = "category"
@@ -86,6 +94,7 @@ export default function SearchBar() {
                     </CategorySelect>
                 </FilterGroup>
 
+                {/*filter listings by item condition*/}
                 <FilterGroup>
                     <FilterLabel>Condition</FilterLabel>
                     <CategorySelect id="condition"
@@ -100,6 +109,7 @@ export default function SearchBar() {
                     </CategorySelect>
                 </FilterGroup>
 
+                {/*set lower bound of price range*/}
                 <FilterGroup>
                     <FilterLabel>Min Price ($)</FilterLabel>
                     <SearchInput id = "minPrice"
@@ -110,6 +120,7 @@ export default function SearchBar() {
                     />
                 </FilterGroup>
 
+                {/*set upper bound of price range*/}
                 <FilterGroup>
                     <FilterLabel>Max Price ($)</FilterLabel>
                     <SearchInput id = "maxPrice"
@@ -121,6 +132,7 @@ export default function SearchBar() {
                 </FilterGroup>
             </FilterRow>
 
+            {/*buttons to apply or reset search filters*/}
             <ButtonRow>
                 <SearchButton onClick={doSearch}>
                     Search

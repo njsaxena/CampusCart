@@ -1,11 +1,11 @@
-// CampusCart Search Page Styled-Component
+// CampusCart Search Page Styled-Components
 // Author: Michelle Lim
 
 "use client";
 
 import styled from "styled-components";
 
-// Main container for the entire search page
+//container for entire search page
 export const SearchPageContainer = styled.main`
     width: min(1280px, calc(100% - 48px));
     margin: 0 auto;
@@ -13,12 +13,12 @@ export const SearchPageContainer = styled.main`
     color: ${({ theme }) => theme.colors.ink};
 
     @media (max-width: 640px) {
-        width: calc(100% - 32px);
+        width: 90%;
         padding-top: 32px;
     }
 `;
 
-// Header containing the page title and introduction
+//header containing page title and introduction blurb
 export const SearchHeader = styled.header`
     h1 {
         margin: 0;
@@ -33,7 +33,7 @@ export const SearchHeader = styled.header`
     }
 `;
 
-// Container for the results heading and listing count
+//container for results heading and listing count
 export const ResultsHeader = styled.div`
     display: flex;
     justify-content: space-between;
@@ -43,8 +43,10 @@ export const ResultsHeader = styled.div`
 
     h2 {
         margin: 0;
-        font: 400 30px/1.15
-            ${({ theme }) => theme.fonts.display};
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 1.15;
+        ${({ theme }) => theme.fonts.display};
     }
 
     p {

@@ -1,4 +1,4 @@
-// CampusCart SearchBar Styled-Component
+// CampusCart SearchBar Styled-Components
 // Author: Michelle Lim
 
 "use client";
@@ -21,7 +21,7 @@ export const FilterRow = styled.div`
     gap: 15px;
 
     //two filters per row 
-    @media (max-width: 500px) {
+    @media (max-width: 640px) {
         grid-template-columns: repeat(2, 1fr);
     }
 `;
@@ -68,7 +68,7 @@ export const ButtonRow = styled.div`
     margin-top: 20px;
 
     /* Stack buttons vertically on mobile */
-    @media (max-width: 500px) {
+    @media (max-width: 640px) {
         flex-direction: column;
     }
 `;
