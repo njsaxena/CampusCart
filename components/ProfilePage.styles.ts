@@ -276,10 +276,37 @@ export const MyListingsGrid = styled.div`
 
 export const ListingTile = styled.div`
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 14px;
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radii.small};
+`;
+
+export const DeleteForm = styled.form`
+  flex: 0 0 auto;
+`;
+
+export const DeleteButton = styled.button`
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid ${({ theme }) => theme.colors.scarlet};
+  border-radius: ${({ theme }) => theme.radii.small};
+  background: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.scarlet};
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.scarletWash};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.scarlet};
+    outline-offset: 2px;
+  }
 `;
 
 export const ItemCategory = styled.span`
