@@ -1,3 +1,6 @@
+//Responsible: Katie Vona
+//Authenticated student profile page displaying user info, swap preferences form, and active listings.
+
 import { auth, signOut } from "@/auth";
 import { redirect } from "next/navigation";
 import { connectDB } from "@/lib/mongodb";
@@ -41,6 +44,12 @@ import {
     VerifiedBadge,
 } from "@/components/ProfilePage.styles";
 
+interface UserListingItem {
+    _id: mongoose.Types.ObjectId;
+    title: string;
+    price: number;
+    category?: string;
+}
 export default async function ProfilePage() {
     // protect route by redirecting unauthenticated users
     const session = await auth();
@@ -51,7 +60,7 @@ export default async function ProfilePage() {
     const dbUser = await User.findOne({ email: session.user.email }).lean();
 
     // query items listed by this student
-    const listingsCollection = mongoose.connection.collection("listings");
+    const listingsCollection = mongoose.connection.db!.collection<UserListingItem>("listings");
     const myListings = await listingsCollection
         .find({ sellerId: session.user.id })
         .toArray();
@@ -193,7 +202,7 @@ export default async function ProfilePage() {
                 </ProfileForm>
             </PreferencesSection>
 
-            {/* display items currently listed by user */}
+            {/* display items currently listed by user, allow when clicked to move to single view */}
             <ListingsSection>
                 <ListingsHeader>
                     <SectionTitle>
@@ -217,17 +226,22 @@ export default async function ProfilePage() {
                     </EmptyState>
                 ) : (
                     <MyListingsGrid>
-                        {myListings.map((item: any) => (
+                        {myListings.map((item) => (
                             <ListingTile key={item._id.toString()}>
-                                <div>
-                  <ItemCategory>
-                    {item.category || "Supplies"}
-                  </ItemCategory>
-                                    <ItemTitle>{item.title}</ItemTitle>
-                                    <ItemPrice>
-                                        ${item.price}
-                                    </ItemPrice>
-                                </div>
+                                <Link
+                                    href={`/listings/${item._id.toString()}`}
+                                    style={{ textDecoration: "none", color: "inherit", flex: 1 }}
+                                >
+                                    <div>
+                                        <ItemCategory>
+                                            {item.category || "Supplies"}
+                                        </ItemCategory>
+                                        <ItemTitle>{item.title}</ItemTitle>
+                                        <ItemPrice>
+                                            ${item.price}
+                                        </ItemPrice>
+                                    </div>
+                                </Link>
                                 <DeleteListingControl
                                     listingId={item._id.toString()}
                                     listingTitle={item.title}

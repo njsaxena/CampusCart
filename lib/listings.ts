@@ -1,3 +1,5 @@
+//Katie Vona
+//Database access and type-normalization utilities for fetching marketplace listings from MongoDB.
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 
@@ -49,11 +51,11 @@ function toListing(document: ListingDocument): Listing {
 
 export async function getActiveListings(): Promise<Listing[]> {
   await connectDB();
-  const documents = await mongoose.connection
-    .collection("listings")
-    .find({ status: "active" })
-    .sort({ createdAt: -1 })
-    .toArray();
+  const documents = await mongoose.connection.db!
+      .collection("listings")
+      .find({ status: "active" })
+      .sort({ createdAt: -1 })
+      .toArray();
 
   return documents.map((document) => toListing(document as ListingDocument));
 }

@@ -1,3 +1,5 @@
+//Responsible: Katie Vona
+// BU-exclusive Google OAuth login page; redirects active sessions and displays access errors.
 import { signIn, auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { AccessDenied, BrandMark, Card, Description, Footnote, GoogleMark, Page, SignInButton, Title } from "@/components/LoginPage.styles";
@@ -7,7 +9,7 @@ export default async function LoginPage({
                                         }: {
     searchParams: Promise<{ error?: string }>;
 }) {
-    // send already logged in users straight to profile
+    // Redirect authenticated users to /profile to prevent duplicate sign-ins
     const session = await auth();
     if (session?.user) redirect("/profile");
 
@@ -15,6 +17,7 @@ export default async function LoginPage({
     const { error } = await searchParams;
 
     return (
+        // Centered layout framing the login
         <Page>
             <Card>
                 <BrandMark>
@@ -50,6 +53,7 @@ export default async function LoginPage({
                     </SignInButton>
                 </form>
 
+                {/* eligibility notice*/}
                 <Footnote>
                     Only verified @bu.edu email addresses are permitted.
                 </Footnote>
