@@ -28,10 +28,21 @@ export const Inner = styled.div`
 `;
 
 export const Brand = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: ${({ theme }) => theme.colors.scarlet};
   font-size: 20px;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
+`;
+
+export const BrandIcon = styled.img`
+  display: block;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 `;
 
 export const Links = styled.div`
