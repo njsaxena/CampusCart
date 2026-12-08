@@ -14,6 +14,8 @@ const conditions = ["New", "Like New", "Good", "Fair"];
 
 export default function ListingForm() {
     const router = useRouter();
+
+    // Store inputs for live preview
     const [title, setTitle] = useState("");
     const [price, setPrice] = useState("");
     const [description, setDescription] = useState("");
@@ -24,6 +26,7 @@ export default function ListingForm() {
     const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
 
+    // Convert price to number
     const amount = Number(price);
     let previewPrice = "$--";
 
@@ -31,6 +34,7 @@ export default function ListingForm() {
         previewPrice = amount === 0 ? "Free" : `$${amount.toFixed(2)}`;
     }
 
+    // Preview https or http links only
     let previewImage = "";
 
     try {
@@ -40,6 +44,7 @@ export default function ListingForm() {
         }
     } catch {}
 
+    // save listing to API
     async function saveListing() {
         if (saving) return;
 
@@ -77,6 +82,7 @@ export default function ListingForm() {
                 return;
             }
 
+            // Open listing after it saves
             router.push(`/listings/${data.id}`);
         } catch {
             setMessage("Something went wrong while posting your listing.");
