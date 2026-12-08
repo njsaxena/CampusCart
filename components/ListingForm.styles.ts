@@ -60,6 +60,13 @@ export const Fields = styled.form`
     textarea {
         resize: vertical;
     }
+
+    button[type="submit"] {
+        background: ${({ theme }) => theme.colors.scarlet};
+        color: white;
+        padding: 12px;
+        border: 0;
+    }
 `;
 
 export const Preview = styled.section`

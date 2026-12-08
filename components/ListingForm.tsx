@@ -25,7 +25,7 @@ export default function ListingForm() {
     const [saving, setSaving] = useState(false);
 
     const amount = Number(price);
-    let previewPrice = "Price goes here";
+    let previewPrice = "$--";
 
     if (price !== "" && Number.isFinite(amount) && amount >= 0) {
         previewPrice = amount === 0 ? "Free" : `$${amount.toFixed(2)}`;
@@ -161,7 +161,7 @@ export default function ListingForm() {
                 />
 
                 <button type="submit" disabled={saving}>
-                    {saving ? "Posting..." : "Post listing"}
+                    {saving ? "Posting..." : "Post Listing"}
                 </button>
                 <p role="status">{message}</p>
             </Fields>
