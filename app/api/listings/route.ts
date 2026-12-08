@@ -9,6 +9,8 @@ const categories = ["Textbooks", "Cap & Gown", "Dorm", "Electronics", "Other"];
 const conditions = ["New", "Like New", "Good", "Fair"];
 
 export async function POST(request: Request) {
+
+    // Get seller from signed in user
     const session = await auth();
     const seller = session?.user;
 
@@ -24,6 +26,7 @@ export async function POST(request: Request) {
     const category = body?.category;
     const condition = body?.condition;
 
+    // Check listing details to meet requirements
     if (!title || title.length > 80) {
         return Response.json({ message: "Enter a title of 1–80 characters." }, { status: 400 });
     }
@@ -56,6 +59,7 @@ export async function POST(request: Request) {
         await connectDB();
         const now = new Date();
 
+        // Save listing with seller info
         const result = await mongoose.connection.collection("listings").insertOne({
             title,
             description,
@@ -71,6 +75,7 @@ export async function POST(request: Request) {
             updatedAt: now,
         });
 
+        // return id so form can open listing
         return Response.json({ id: result.insertedId.toString() }, { status: 201 });
     } catch (error) {
         console.error("Could not create listing", error);

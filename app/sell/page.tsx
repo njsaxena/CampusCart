@@ -9,6 +9,7 @@ import { SellMain, SellPageFrame } from "@/components/ListingForm.styles";
 export default async function SellPage() {
     const session = await auth();
 
+    // Ensures user is logged in
     if (!session?.user?.email) {
         redirect("/login");
     }
